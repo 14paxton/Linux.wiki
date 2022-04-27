@@ -57,13 +57,14 @@ diskutil erasevolume HFS+ 'RAM Disk' `hdiutil attach -nomount ram://XXXXX`
 Replace the X characters with a number that represents the block size for the total capacity of your RAM Disk. Calculate this number by multiplying your desired size of disk in megabytes by 2048. In our example, we’ll create a 4 GB RAM Disk, which requires a number of 8388608 (4096 * 2048). Input this number in place of the X characters in the command above:
 diskutil erasevolume HFS+ 'RAM Disk' `hdiutil attach -nomount ram://8388608`
 
-
-diskutil erasevolume HFS+ JetBrainsKeys `hdiutil attach -nomount ram://2097152 `
-mkdir -p /Volumes/JetBrainsKeys/intellij/caches
-mkdir -p /Volumes/JetBrainsKeys/tbcore/out
-chmod -R 777 /Volumes/JetBrainsKeys
-
-ln -s '/Volumes/JetBrainsKeys/intellij/caches' '/Users/bpaxton/Library/Caches/JetBrains/IntelliJIdea2022.1/caches'
+ ex.
+`if [ ! -d /Volumes/JetBrainsKeys/tbcore/intellij ]; then  
+diskutil erasevolume HFS+ JetBrainsKeys `hdiutil attach -nomount ram://6291456`;
+mkdir -p /Volumes/JetBrainsKeys/intellij;
+chmod -R 777 /Volumes/JetBrainsKeys;
+#mkdir -p /Volumes/JetBrainsKeys/tbcore/intellij/caches;
+#ln -s /Volumes/JetBrainsKeys/intellij/caches /Users/bpaxton/Library/Caches/JetBrains/IntelliJIdea2022.1/caches;
+fi`
 
 # JAVA
 2.1 On Mac OS X 10.5 or later, we can use /usr/libexec/java_home to return the location of the default JDK.
