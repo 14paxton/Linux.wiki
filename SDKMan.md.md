@@ -1,24 +1,23 @@
 ## SDKMAN- https://sdkman.io/usage 
 
-> Install sdkman 
+### Install sdkman 
 
+```bash
 curl -s https://get.sdkman.io | bash 
-
 source "$HOME/.sdkman/bin/sdkman-init.sh" 
+```
 
-> list candidates 
+# list candidates 
+> sdk list 
 
-    sdk list 
-
-> list versions 
-
-    sdk list [program] 
-
+### list versions 
+> sdk list [program] 
 
 
-> will use for cmd shell only 
-    sdk use [program] [version number] 
+
+### will use for cmd shell only 
+> sdk use [program] [version number] 
 
 
-> will switch default 
-    sdk default [program][version number] 
+### will switch default 
+>    sdk default [program][version number] 
