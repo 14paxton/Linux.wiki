@@ -1,13 +1,12 @@
 ## SDKMAN- https://sdkman.io/usage 
 
 ### Install sdkman 
-
 ```bash
 curl -s https://get.sdkman.io | bash 
 source "$HOME/.sdkman/bin/sdkman-init.sh" 
 ```
 
-# list candidates 
+### list candidates 
 > sdk list 
 
 ### list versions 
