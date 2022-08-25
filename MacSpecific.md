@@ -98,7 +98,7 @@ Terminal
 
   /usr/local/Cellar/openjdk@8/1.8.0+275/libexec/openjdk.jdk/Contents/Home  
   
-### On macOS 10.15 Catalina and later, the zsh is the default Terminal shell, and we can set the $JAVA_HOME environment variable in either 
+### On macOS 10.15 Catalina and later, the zsh is the default Terminal shell, and we can set the $JAVA_HOME environment variable in either ~/.zshenv or ~/.zshrc.
 
 Open Terminal
 Confirm you have JDK by typing “which java”. It should show something like /usr/bin/java.
@@ -115,8 +115,6 @@ Type: emacs .profile
 add this to the end of the .profile file:
 JAVA_HOME=/Library/Java/Home
 export JAVA_HOME;
-
-~/.zshenv or ~/.zshrc.
 
 3.1 Open the ~/.zshenv
 
