@@ -2,6 +2,10 @@ Welcome to the Linux wiki!
 # Mac Specific
  Copy terminal output directly to clip board = pbcopy < ~/.ssh/id_rsa.pub
 
+## Get User List
+```bash
+dscl . list /Users | grep -v “^_”
+```
 
 ## Add user to group
  sudo dseditgroup -o edit -a john -t user admin
