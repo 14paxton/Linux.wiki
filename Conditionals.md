@@ -1,3 +1,10 @@
+## use a variable set by a script
+```bash
+act=$(gh auth status -t >>(tee -a) 2>&1 | sed -n 's/.*Token: //p');
+if [[ "$act" == *"$GH_TOKEN"* ]]
+then do things
+fi
+```
 https://linuxize.com/post/bash-check-if-file-exists/
 
 ## Check if File does Not Exist
