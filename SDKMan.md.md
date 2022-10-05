@@ -20,3 +20,8 @@ source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 ### will switch default 
 >    sdk default [program][version number] 
+
+### list all candidates
+```bash
+ls -l ~/.sdkman/candidates/java
+```
