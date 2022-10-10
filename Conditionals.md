@@ -10,29 +10,37 @@ https://linuxize.com/post/bash-check-if-file-exists/
 ## Check if File does Not Exist
 Similar to many other languages, the test expression can be negated using the ! (exclamation mark) logical not operator:
 
+```bash
 FILE=/etc/docker
 if [ ! -f "$FILE" ]; then
     echo "$FILE does not exist."
 fi
-Copy
-Same as above:
+```
 
+> Same as above with different syntax:
+```bash
 [ ! -f /etc/docker ] && echo "$FILE does not exist."
+```
 
 ## Check if Multiple Files Exist #
-Instead of using complicated nested if/else constructs you can use -a (or && with [[) to test if multiple files exist:
+> Instead of using complicated nested if/else constructs you can use -a (or && with [[) to test if multiple files exist:
 
+```bash
 if [ -f /etc/resolv.conf -a -f /etc/hosts ]; then
     echo "Both files exist."
 fi
-Copy
+```
+
+>> differnt syntax
+```bash
 if [[ -f /etc/resolv.conf && -f /etc/hosts ]]; then
     echo "Both files exist."
 fi
-
+```
 ### File test operators
 The test command includes the following FILE operators that allow you to test for particular types of files:
 
+```
 -b FILE - True if the FILE exists and is a special block file. 
 
 -c FILE - True if the FILE exists and is a special character file. 
@@ -60,7 +68,7 @@ The test command includes the following FILE operators that allow you to test fo
 -r FILE - True if the FILE exists and is readable. 
 
 -S FILE - True if the FILE exists and is a socket.
-
+```
 -s FILE - True if the FILE exists and has nonzero size.
 
 -u FILE - True if the FILE exists, and set-user-id (suid) flag is set.
