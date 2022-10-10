@@ -8,7 +8,7 @@ fi
 https://linuxize.com/post/bash-check-if-file-exists/
 
 ## Check if File does Not Exist
-Similar to many other languages, the test expression can be negated using the ! (exclamation mark) logical not operator:
+> Similar to many other languages, the test expression can be negated using the ! (exclamation mark) logical not operator:
 
 ```bash
 FILE=/etc/docker
@@ -17,7 +17,7 @@ if [ ! -f "$FILE" ]; then
 fi
 ```
 
-> Same as above with different syntax:
+>> Different syntax:
 ```bash
 [ ! -f /etc/docker ] && echo "$FILE does not exist."
 ```
