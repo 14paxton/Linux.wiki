@@ -11,7 +11,7 @@ zip -er last_resort.zip attachments;
 
 ## Add Table of Contents to mark down doc with pandoc
 ```bash
-pandoc -s --toc Testing.md -o output.md
+fileMD=CLI_Grailsw.md;  pandoc -s --toc $fileMD -o output.md; rm -f $fileMD; mv output.md ./$fileMD;
 ```
 
 # Mac 
