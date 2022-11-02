@@ -4,6 +4,11 @@
 for st in $(mdfind -name ultdata); do rm -rf "$st"; done
 ```
 
+## find and kill by pid
+```bash
+pkill -f '.*GradleDaemon.*'
+```
+
 ## zip folder with pw
 ```bash
 zip -er last_resort.zip attachments;
