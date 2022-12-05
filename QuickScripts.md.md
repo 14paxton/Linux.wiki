@@ -9,6 +9,11 @@ for st in $(mdfind -name ultdata); do rm -rf "$st"; done
 pkill -f '.*GradleDaemon.*'
 ```
 
+## kill by port
+```bash
+npx kill-port 18090
+```
+
 ## zip folder with pw
 ```bash
 zip -er last_resort.zip attachments;
