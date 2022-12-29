@@ -22,8 +22,8 @@ git push;
 # GIT Hub
 ## gh cli
 ### use token to authorize and merge
+
 ```bash
-# gh github cli
 export GH_TOKEN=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;
 act=$(gh auth status -t >>(tee -a) 2>&1 | sed -n 's/.*Token: //p');
 if [[ "$act" == *"$GH_TOKEN"* ]]
