@@ -1,6 +1,8 @@
-Welcome to the Linux wiki!
 # Mac Specific
- Copy terminal output directly to clip board = pbcopy < ~/.ssh/id_rsa.pub
+ ## Copy terminal output directly to clip board 
+```bash
+pbcopy < ~/.ssh/id_rsa.pub
+```
 
 ## Get User List
 ```bash
