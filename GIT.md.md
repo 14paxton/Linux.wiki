@@ -1,3 +1,4 @@
+# GIT
 ## get changed lines
 ```bash
 git log --shortstat --author "username"  --since "5 days ago" --until "today" \
@@ -16,4 +17,16 @@ git fetch;
 git add -A --ignore-errors;
 git commit -am "script backup $(date +'%s')";
 git push;
+```
+
+# GIT Hub
+## gh cli
+### use token to authorize and merge
+```bash
+# gh github cli
+export GH_TOKEN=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;
+act=$(gh auth status -t >>(tee -a) 2>&1 | sed -n 's/.*Token: //p');
+if [[ "$act" == *"$GH_TOKEN"* ]]
+then echo $GH_TOKEN | gh auth login --with-token;  
+gh repo sync --force;
 ```
