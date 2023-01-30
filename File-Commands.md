@@ -23,3 +23,10 @@ tar -cjvf file.tar.bz2 /home/vivek/data/
 - f file.tar.gz : Use archive file
 - z : Filter the archive through gzip
 - j : Filter the archive through bzip2
+
+## Un Tar
+```
+  tar xvf  <.tar file>
+  tar xzvf <.tar.gz file>
+  tar xjvf <.tar.bz2 file>
+```
