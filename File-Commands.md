@@ -18,8 +18,8 @@ tar -cjvf file.tar.bz2 /home/vivek/data/
 
 ## Options
 
--c : Create a new archive
--v : Verbose output
--f file.tar.gz : Use archive file
--z : Filter the archive through gzip
--j : Filter the archive through bzip2
+- c : Create a new archive
+- v : Verbose output
+- f file.tar.gz : Use archive file
+- z : Filter the archive through gzip
+- j : Filter the archive through bzip2
