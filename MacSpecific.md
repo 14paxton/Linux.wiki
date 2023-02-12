@@ -1,4 +1,6 @@
 # Mac Specific
+## [CLI Gist Resource](https://gist.github.com/bzerangue/dca8fc2d63309ba2bd9f)
+
  ## Copy terminal output directly to clip board 
 ```bash
 pbcopy < ~/.ssh/id_rsa.pub
@@ -12,6 +14,7 @@ dscl . list /Users | grep -v “^_”
 ## Add user to group
  sudo dseditgroup -o edit -a john -t user admin
  sudo dseditgroup -o edit -a john -t user wheel
+
 ### add user to SUDO
   su AdminUser
   authentication, and then:
@@ -40,7 +43,8 @@ dscl . list /Users | grep -v “^_”
 ## To clear the list ignored updates, enter:
      sudo softwareupdate --reset-ignored
      
-# Slow Java app     
+
+## Slow Java app     
      
 First you need to find the hostname of your Mac. You do this from System Preferences. Click the Sharing icon in System Preferences.
 javahosts_1.png
