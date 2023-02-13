@@ -1,4 +1,9 @@
 # GIT
+## Authenticating
+- [](https://statistics.berkeley.edu/computing/faqs/git-auth)
+
+***
+
 ## get changed lines
 ```bash
 git log --shortstat --author "username"  --since "5 days ago" --until "today" \
