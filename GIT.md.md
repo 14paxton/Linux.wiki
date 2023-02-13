@@ -1,6 +1,6 @@
 # GIT
 ## Authenticating
-- [](https://statistics.berkeley.edu/computing/faqs/git-auth)
+- [examples](https://statistics.berkeley.edu/computing/faqs/git-auth)
 
 ***
 
