@@ -1,6 +1,118 @@
 # GIT
-## Authenticating
-- [examples](https://statistics.berkeley.edu/computing/faqs/git-auth)
+
+## Authentication
+
+
+
+### There are three main approaches you can take:
+
+ 1) Using a personal authentication token or password
+ 2) Using an SSH key
+ 3) Using your GitHub password with 2-factor authentication
+
+ ```
+With either of the first two approaches you can avoid entering a username and password each time you interact with the remote repository, as discussed below.
+```
+
+***
+#
+
+```bash
+git config -l
+```
+In what follows, I'll refer to the account or organization the repository exists in as ACCOUNT and the repository as REPO.
+
+Using HTTPS with a personal authentication token or a password
+The standard way to interact with a repository is via HTTPS. You can clone a repository using HTTPS like this:
+
+```bash
+git clone https://github.com/ACCOUNT/REPO
+```
+
+> You'll be asked to enter your username and password (where the latter could be either your GitHub password or your personal 
+> authentication token).
+
+> As of fall 2021, GitHub will no longer allow usage of a password alone. One good option is to use a personal authentication 
+> token in place of a password.
+>
+> You can create a token using these instructions or simply  go here. If you're just interacting with repositories, you probably 
+> want to simply select 'repo' as the "scope". 
+>
+> Saving your password or token to avoid entering it 
+> You can save, or cache, your credentials so that you don't have to reenter them each time you interact with the remote repository.
+>
+> Your credentials can be stored in the keychain of your operating system or cached in memory or in a file.
+>
+> To cache in memory, in the MacOS keychain, or in the Windows keychain, choose the relevant one of these three invocations:
+
+***
+#
+
+#### In memory:
+```bash
+git config --global credential.helper cache
+```
+###### MacOS
+```bash
+git config --global credential.helper osxkeychain
+```
+###### Windows
+```bash
+git config --global credential.helper wincred
+```
+> To set the cache in memory to last for a particular amount of time, here 3600 seconds (i.e., 1 hour):
+
+```bash
+git config --global credential.helper 'cache --timeout=3600'
+```
+
+> If you prefer to set the credential helper on a repository-specific basis, you can omit the '--global' flag.
+
+> To check if the credential helper is set up:
+
+```bash
+git config --get credential.helper
+```
+
+### SSH keys
+To use SSH, you need to put your SSH public key in your GitHub account. Your public key file is found in the ~/.ssh directory on a Mac or Linux machine and will generally be a file ending in .pub. Go to https://github.com/settings/keys and copy/paste your public key from the public key file.
+
+> You can then clone a repository using syntax of either of the following types:
+
+```bash
+git clone git@github.com:ACCOUNT/REPO.git
+git clone ssh://github.com/ACCOUNT/REPO
+```
+> To confirm you are using ssh, run
+
+```bash
+git config --get remote.origin.url
+```
+
+> If you see either of the following, you know you're using SSH to interact with the repository.
+
+```git@github.com:paciorek/test-auth.git```
+```ssh://github.com/paciorek/test-auth```
+
+> Avoiding having to enter your SSH passphrase
+> Note that you may be asked to enter your SSH passphrase when interacting with a repository. To avoid having to keep doing this, > you can add your passphrase to your running SSH authentication agent, like this (assuming here your key is called 'id_rsa'):
+
+```ssh-add ~/.ssh/id_rsa```
+
+> Note that you might need to start your SSH agent with:
+
+```eval `ssh-agent -s```
+
+> More details on using the SSH agent can be found [here](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
+
+> If you have a repository that is using HTTPS and you want to switch to SSH, you can run either of these invocations from within a > directory within your repository:
+
+```git config remote.origin.url git@github.com:ACCOUNT/REPO.git```
+```git remote set-url origin git@github.com:ACCOUNT/REPO.git```
+
+> Using a password plus two-factor authentication
+> Finally, if you want you can use your GitHub password (potentially saved via credential.helper as discussed above so you don't 
+> have to enter it), rather than a token or SSH, and enable two-factor authentication.
 
 ***
 
