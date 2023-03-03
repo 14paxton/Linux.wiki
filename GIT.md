@@ -10,9 +10,8 @@
  2) Using an SSH key
  3) Using your GitHub password with 2-factor authentication
 
- ```
-With either of the first two approaches you can avoid entering a username and password each time you interact with the remote repository, as discussed below.
-```
+
+     > With either of the first two approaches you can avoid entering a username and password each time 
 
 ***
 #
