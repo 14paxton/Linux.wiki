@@ -16,11 +16,8 @@ pandoc -s example30.docx --wrap=none --reference-links -t markdown -o example35.
 ```
 > or
   ```bash
-  $ pandoc \
-  -t markdown_strict \
-  --extract-media='./attachments/myfilename' \
-  myfilename.docx \
-  -o myfilename.md
+  pandoc -t markdown_strict \
+  --extract-media='./BrandonPaxton' myfilename.docx -o myfilename.md
   ```
 
 - scripts
