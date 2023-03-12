@@ -25,8 +25,8 @@ pandoc -s example30.docx --wrap=none --reference-links -t markdown -o example35.
 
 - scripts
   - convert docx
-    '''
-       #!/bin/bash
+    ```
+      #!/bin/bash
 
        # save input from command line
        input=$1
@@ -37,6 +37,7 @@ pandoc -s example30.docx --wrap=none --reference-links -t markdown -o example35.
        # convert word to markdown
        pandoc -f docx -t markdown "$input"  -o $filename.md
      ```
+     
    - files
      ```
        #!/bin/bash
