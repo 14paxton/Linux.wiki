@@ -1,21 +1,31 @@
-# Mac Specific
-## [CLI Gist Resource](https://gist.github.com/bzerangue/dca8fc2d63309ba2bd9f)
+# [CLI Gist Resource](https://gist.github.com/bzerangue/dca8fc2d63309ba2bd9f)
+# diskutil
+## Format harddrive
+File System	Abbreviation
+Mac OS Extended (Journaled)	JHFS+
+Mac OS Extended	HFS+
+MS-DOS fat32	FAT32
+ExFAT	ExFAT
 
- ## Copy terminal output directly to clip board 
+```bash
+diskutil eraseDisk JHFS+ CleanDrive /dev/disk1
+```
+
+ # Copy terminal output directly to clip board
 ```bash
 pbcopy < ~/.ssh/id_rsa.pub
 ```
 
-## Get User List
+# Get User List
 ```bash
 dscl . list /Users | grep -v “^_”
 ```
 
-## Add user to group
+# Add user to group
  sudo dseditgroup -o edit -a john -t user admin
  sudo dseditgroup -o edit -a john -t user wheel
 
-### add user to SUDO
+# add user to SUDO
   su AdminUser
   authentication, and then:
    
@@ -25,26 +35,26 @@ dscl . list /Users | grep -v “^_”
       Add the following line to the sudoers file:
       StandardJoeUser ALL = (ALL) ALL
 
-## Change Password
+# Change Password
  sudo dscl . -passwd /Users/username password
 
 
-## How do I apply all recommended updates?
+# How do I apply all recommended updates?
      All updates that are recommended for your system:
      sudo softwareupdate -r
 
-## Updating Mac using the Terminal app
+# Updating Mac using the Terminal app
     To install all updates that are applicable to your system, enter:
     sudo softwareupdate -i -a
 
-## Install all but make sure you ignore ‘JavaForOSX’ updates:
+# Install all but make sure you ignore ‘JavaForOSX’ updates:
      sudo softwareupdate --ignore JavaForOSX
 
-## To clear the list ignored updates, enter:
+# To clear the list ignored updates, enter:
      sudo softwareupdate --reset-ignored
      
 
-## Slow Java app     
+# Slow Java app
      
 First you need to find the hostname of your Mac. You do this from System Preferences. Click the Sharing icon in System Preferences.
 javahosts_1.png
@@ -104,7 +114,7 @@ Terminal
 
   /usr/local/Cellar/openjdk@8/1.8.0+275/libexec/openjdk.jdk/Contents/Home  
   
-### On macOS 10.15 Catalina and later, the zsh is the default Terminal shell, and we can set the $JAVA_HOME environment variable in either ~/.zshenv or ~/.zshrc.
+# On macOS 10.15 Catalina and later, the zsh is the default Terminal shell, and we can set the $JAVA_HOME environment variable in either ~/.zshenv or ~/.zshrc.
 
 Open Terminal
 Confirm you have JDK by typing “which java”. It should show something like /usr/bin/java.
