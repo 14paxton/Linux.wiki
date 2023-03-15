@@ -1,4 +1,9 @@
 # GIT
+## Quick Scripts
+### SSL certificate problem: unable to get local issuer certificate 
+```bash
+git config --global http.sslbackend schannel
+```
 
 ## Authentication
 
