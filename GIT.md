@@ -1,19 +1,40 @@
-# GIT
-## Quick Scripts
-- SSL certificate problem: unable to get local issuer certificate 
+
+# Quick Scripts
+## SSL certificate problem: unable to get local issuer certificate 
 ```bash
 git config --global http.sslbackend schannel
 ```
-- get all deletes and changes
+## get all deletes and changes
 ```bash
 g git log --shortstat --author "bpaxton"  --since "35 days ago" --until "today" | egrep "file[s]* changed" | sed 's/changed, \([0-9]\+ deletions\)/changed, 0 insertions(+), \1/g' | awk '{files+=$1; inserted+=$4; deleted+=$6} END {print "files changed", files,"total: " inserted - deleted , "lines inserted:", inserted, "lines deleted:", deleted}'
 ```
+
+
+## get changed lines
+```bash
+git log --shortstat --author "username"  --since "5 days ago" --until "today" \
+    | egrep "file[s]* changed" \
+    | sed 's/changed, \([0-9]\+ deletions\)/changed, 0 insertions(+), \1/g' \
+    | awk '{files+=$1; inserted+=$4; deleted+=$6} END {print "files changed", files, "lines inserted:", inserted, "lines deleted:", deleted}'
+```
+
+## clone set commit
+```bash
+git clone git@github.com:14paxton/ScriptsAndSuch.git .; 
+git remote set-url origin git@github.com:14paxton/ScriptsAndSuch.git;  
+git fetch;
+#git checkout master;
+#git merge origin/master;
+git add -A --ignore-errors;
+git commit -am "script backup $(date +'%s')";
+git push;
+```
+
+
+***
     
-## Authentication
-
-
-
-### There are three main approaches you can take:
+# Authentication
+## There are three main approaches you can take:
 
  1) Using a personal authentication token or password
  2) Using an SSH key
@@ -23,7 +44,7 @@ g git log --shortstat --author "bpaxton"  --since "35 days ago" --until "today" 
      > With either of the first two approaches you can avoid entering a username and password each time 
 
 ***
-#
+### Personal Authentication
 
 ```bash
 git config -l
@@ -54,7 +75,6 @@ git clone https://github.com/ACCOUNT/REPO
 > To cache in memory, in the MacOS keychain, or in the Windows keychain, choose the relevant one of these three invocations:
 
 ***
-#
 
 #### In memory:
 ```bash
@@ -123,26 +143,6 @@ git config --get remote.origin.url
 > have to enter it), rather than a token or SSH, and enable two-factor authentication.
 
 ***
-
-## get changed lines
-```bash
-git log --shortstat --author "username"  --since "5 days ago" --until "today" \
-    | egrep "file[s]* changed" \
-    | sed 's/changed, \([0-9]\+ deletions\)/changed, 0 insertions(+), \1/g' \
-    | awk '{files+=$1; inserted+=$4; deleted+=$6} END {print "files changed", files, "lines inserted:", inserted, "lines deleted:", deleted}'
-```
-
-## clone set commit
-```bash
-git clone git@github.com:14paxton/ScriptsAndSuch.git .; 
-git remote set-url origin git@github.com:14paxton/ScriptsAndSuch.git;  
-git fetch;
-#git checkout master;
-#git merge origin/master;
-git add -A --ignore-errors;
-git commit -am "script backup $(date +'%s')";
-git push;
-```
 
 # GIT Hub
 ## gh cli
