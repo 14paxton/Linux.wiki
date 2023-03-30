@@ -4,6 +4,37 @@
 ```bash
 git config --global http.sslbackend schannel
 ```
+
+##  in conflicted state, and you want to just accept all of theirs:
+```bash
+git checkout --theirs .
+git add .
+```
+> If you want to do the opposite:
+
+```bash
+git checkout --ours .
+git add .
+```
+## That limits the delta cache size to one byte (effectively disabling it) instead of the default of 0 which means unlimited. 
+```bash
+ git config pack.deltaCacheSize 1
+```
+
+## removed all of my dangling blobs and dangling commits,
+> ```git reflog expire --expire-unreachable=now --all ``` removes all references of unreachable commits in reflog.
+
+> git ```gc --prune=now ``` removes the commits themselves.
+
+```bash
+git reflog expire --expire-unreachable=now --all
+git gc --prune=now
+```
+
+- or
+``` git gc --aggressive ``` with a later git version (or ``` git repack -a -f -d --window=250 --depth=250 ```)
+
+
 ## get all deletes and changes
 ```bash
 g git log --shortstat --author "bpaxton"  --since "35 days ago" --until "today" | egrep "file[s]* changed" | sed 's/changed, \([0-9]\+ deletions\)/changed, 0 insertions(+), \1/g' | awk '{files+=$1; inserted+=$4; deleted+=$6} END {print "files changed", files,"total: " inserted - deleted , "lines inserted:", inserted, "lines deleted:", deleted}'
