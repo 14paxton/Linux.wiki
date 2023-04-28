@@ -1,5 +1,7 @@
 # Variables
+
 ## Special Variables
+
 - $0 - The name of the Bash script.
 - $1 - $9 - The first 9 arguments to the Bash script. (As mentioned above.)
 - $# - How many arguments were passed to the Bash script.
@@ -13,9 +15,10 @@
 - $LINENO - Returns the current line number in the Bash script.
 
 ## Use
+
 - $1, $2, ...
 - The first, second, etc command line arguments to the script.
-- 
+-
 - variable=value
 - To set a value for a variable. Remember, no spaces on either side of =
 - Quotes " '
@@ -26,7 +29,9 @@
 - Make the variable var1 available to child processes.
 
 # Std In and Out
+
 ## use a string put int script that needs a user response
+
 ```bash
 export GH_TOKEN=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;
 act=$(gh auth status -t >>(tee -a) 2>&1 | sed -n 's/.*Token: //p');

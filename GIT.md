@@ -1,30 +1,37 @@
 
 # Quick Scripts
-## SSL certificate problem: unable to get local issuer certificate 
+
+## SSL certificate problem: unable to get local issuer certificate
+
 ```bash
 git config --global http.sslbackend schannel
 ```
 
-##  in conflicted state, and you want to just accept all of theirs:
+## in conflicted state, and you want to just accept all of theirs
+
 ```bash
 git checkout --theirs .
 git add .
 ```
+
 > If you want to do the opposite:
 
 ```bash
 git checkout --ours .
 git add .
 ```
-## That limits the delta cache size to one byte (effectively disabling it) instead of the default of 0 which means unlimited. 
+
+## That limits the delta cache size to one byte (effectively disabling it) instead of the default of 0 which means unlimited
+
 ```bash
  git config pack.deltaCacheSize 1
 ```
 
-## removed all of my dangling blobs and dangling commits,
-> ```git reflog expire --expire-unreachable=now --all ``` removes all references of unreachable commits in reflog.
+## removed all of my dangling blobs and dangling commits
+>
+> ```git reflog expire --expire-unreachable=now --all``` removes all references of unreachable commits in reflog.
 
-> git ```gc --prune=now ``` removes the commits themselves.
+> git ```gc --prune=now``` removes the commits themselves.
 
 ```bash
 git reflog expire --expire-unreachable=now --all
@@ -34,14 +41,14 @@ git gc --prune=now
 - or
 ``` git gc --aggressive ``` with a later git version (or ``` git repack -a -f -d --window=250 --depth=250 ```)
 
-
 ## get all deletes and changes
+
 ```bash
 g git log --shortstat --author "bpaxton"  --since "35 days ago" --until "today" | egrep "file[s]* changed" | sed 's/changed, \([0-9]\+ deletions\)/changed, 0 insertions(+), \1/g' | awk '{files+=$1; inserted+=$4; deleted+=$6} END {print "files changed", files,"total: " inserted - deleted , "lines inserted:", inserted, "lines deleted:", deleted}'
 ```
 
-
 ## get changed lines
+
 ```bash
 git log --shortstat --author "username"  --since "5 days ago" --until "today" \
     | egrep "file[s]* changed" \
@@ -50,6 +57,7 @@ git log --shortstat --author "username"  --since "5 days ago" --until "today" \
 ```
 
 ## clone set commit
+
 ```bash
 git clone git@github.com:14paxton/ScriptsAndSuch.git .; 
 git remote set-url origin git@github.com:14paxton/ScriptsAndSuch.git;  
@@ -61,25 +69,26 @@ git commit -am "script backup $(date +'%s')";
 git push;
 ```
 
-
 ***
-    
+
 # Authentication
-## There are three main approaches you can take:
+
+## There are three main approaches you can take
 
  1) Using a personal authentication token or password
  2) Using an SSH key
  3) Using your GitHub password with 2-factor authentication
 
-
-     > With either of the first two approaches you can avoid entering a username and password each time 
+     > With either of the first two approaches you can avoid entering a username and password each time
 
 ***
+
 ### Personal Authentication
 
 ```bash
 git config -l
 ```
+
 In what follows, I'll refer to the account or organization the repository exists in as ACCOUNT and the repository as REPO.
 
 Using HTTPS with a personal authentication token or a password
@@ -89,16 +98,16 @@ The standard way to interact with a repository is via HTTPS. You can clone a rep
 git clone https://github.com/ACCOUNT/REPO
 ```
 
-> You'll be asked to enter your username and password (where the latter could be either your GitHub password or your personal 
+> You'll be asked to enter your username and password (where the latter could be either your GitHub password or your personal
 > authentication token).
 
-> As of fall 2021, GitHub will no longer allow usage of a password alone. One good option is to use a personal authentication 
+> As of fall 2021, GitHub will no longer allow usage of a password alone. One good option is to use a personal authentication
 > token in place of a password.
 >
-> You can create a token using these instructions or simply  go here. If you're just interacting with repositories, you probably 
-> want to simply select 'repo' as the "scope". 
+> You can create a token using these instructions or simply  go here. If you're just interacting with repositories, you probably
+> want to simply select 'repo' as the "scope".
 >
-> Saving your password or token to avoid entering it 
+> Saving your password or token to avoid entering it
 > You can save, or cache, your credentials so that you don't have to reenter them each time you interact with the remote repository.
 >
 > Your credentials can be stored in the keychain of your operating system or cached in memory or in a file.
@@ -107,18 +116,24 @@ git clone https://github.com/ACCOUNT/REPO
 
 ***
 
-#### In memory:
+#### In memory
+
 ```bash
 git config --global credential.helper cache
 ```
+
 ###### MacOS
+
 ```bash
 git config --global credential.helper osxkeychain
 ```
+
 ###### Windows
+
 ```bash
 git config --global credential.helper wincred
 ```
+
 > To set the cache in memory to last for a particular amount of time, here 3600 seconds (i.e., 1 hour):
 
 ```bash
@@ -134,7 +149,8 @@ git config --get credential.helper
 ```
 
 ### SSH keys
-To use SSH, you need to put your SSH public key in your GitHub account. Your public key file is found in the ~/.ssh directory on a Mac or Linux machine and will generally be a file ending in .pub. Go to https://github.com/settings/keys and copy/paste your public key from the public key file.
+
+To use SSH, you need to put your SSH public key in your GitHub account. Your public key file is found in the ~/.ssh directory on a Mac or Linux machine and will generally be a file ending in .pub. Go to <https://github.com/settings/keys> and copy/paste your public key from the public key file.
 
 > You can then clone a repository using syntax of either of the following types:
 
@@ -142,6 +158,7 @@ To use SSH, you need to put your SSH public key in your GitHub account. Your pub
 git clone git@github.com:ACCOUNT/REPO.git
 git clone ssh://github.com/ACCOUNT/REPO
 ```
+
 > To confirm you are using ssh, run
 
 ```bash
@@ -170,13 +187,66 @@ git config --get remote.origin.url
 ```git remote set-url origin git@github.com:ACCOUNT/REPO.git```
 
 > Using a password plus two-factor authentication
-> Finally, if you want you can use your GitHub password (potentially saved via credential.helper as discussed above so you don't 
+> Finally, if you want you can use your GitHub password (potentially saved via credential.helper as discussed above so you don't
 > have to enter it), rather than a token or SSH, and enable two-factor authentication.
 
 ***
 
+# Diff
+
+## set difftool with config file
+
+```shell
+git config --global -e 
+```
+
+> text to add
+
+```[core]
+  editor = code --wait
+[diff]
+  tool = vscode
+[difftool "vscode"]
+  cmd = code --wait --diff $LOCAL $REMOTE
+[merge]
+  tool = vscode
+[mergetool "vscode"]
+  cmd = code --wait $MERGED```
+
+
+## set default editor
+
+```shell
+git config --global core.editor 'code --wait'
+git config --global core.editor 'code --wait --new-window'
+```
+
+### unset
+
+```shell
+git config --global --unset core.editor
+```
+
+## default tool
+
+```shell
+git config --global diff.tool vscode
+git config --global difftool.vscode.cmd 'code --wait --diff $LOCAL $REMOTE'
+```
+
+## default merge
+
+```shell
+git config --global merge.tool vscode
+git config --global mergetool.vscode.cmd 'code --wait $MERGED'
+```
+
+***
+
 # GIT Hub
+
 ## gh cli
+
 ### use token to authorize and merge
 
 ```bash
