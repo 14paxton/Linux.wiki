@@ -1,4 +1,31 @@
 
+# GITHub
+
+## main to master
+
+```shell
+git branch -m main master
+git fetch origin
+git branch -u origin/master master
+git remote set-head origin -a
+```
+
+~~~
+
+## gh cli
+
+### use token to authorize and merge
+
+```bash
+export GH_TOKEN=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;
+act=$(gh auth status -t >>(tee -a) 2>&1 | sed -n 's/.*Token: //p');
+if [[ "$act" == *"$GH_TOKEN"* ]]
+then echo $GH_TOKEN | gh auth login --with-token;  
+gh repo sync --force;
+```
+
+***
+
 # Quick Scripts
 
 ## SSL certificate problem: unable to get local issuer certificate
@@ -242,17 +269,3 @@ git config --global mergetool.vscode.cmd 'code --wait $MERGED'
 ```
 
 ***
-
-# GIT Hub
-
-## gh cli
-
-### use token to authorize and merge
-
-```bash
-export GH_TOKEN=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;
-act=$(gh auth status -t >>(tee -a) 2>&1 | sed -n 's/.*Token: //p');
-if [[ "$act" == *"$GH_TOKEN"* ]]
-then echo $GH_TOKEN | gh auth login --with-token;  
-gh repo sync --force;
-```
