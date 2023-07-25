@@ -24,6 +24,24 @@ then echo $GH_TOKEN | gh auth login --with-token;
 gh repo sync --force;
 ```
 
+## workflow
+
+### print env variables
+```shell
+name: Print environment variables
+
+on:
+  workflow_dispatch:
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print
+        run: env | sort
+```
+
 ***
 
 # Quick Scripts
