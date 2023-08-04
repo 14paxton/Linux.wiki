@@ -1,9 +1,10 @@
 # Database Stuff
+
 > some scripts use jq for parsing json
 
 > get db instances
 
-```bash
+```shell
 aws rds describe-db-instances \                                                  
   --filters "Name=engine,Values=mysql" \                  
   --query "*[].[DBInstanceIdentifier,Endpoint.Address,Endpoint.Port,MasterUsername]"
@@ -11,13 +12,13 @@ aws rds describe-db-instances \
 
 > configure
 
-```bash
+```shell
 aws configure
 ```
 
-#### create IAM user
+# create IAM user
 
-```bash
+```shell
 aws iam create-group --group-name Administrators
 aws iam create-user --user-name Administrator
 aws iam add-user-to-group --user-name Administrator --group-name Administrators
@@ -25,9 +26,9 @@ aws iam attach-group-policy --group-name Administrators --policy-arn $(aws iam l
 aws iam create-access-key --user-name Administrator
 ```
 
-#### Create VPC, security group, subnets and subnet group (optional) with jq (https://stedolan.github.io/jq/)
+# Create VPC, security group, subnets and subnet group (optional) with jq (https://stedolan.github.io/jq/)
 
-```bash
+```shell
 # VPC, internet gateway and route table
 export VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 | jq -r '.Vpc.VpcId')
 export IG_ID=$(aws ec2 create-internet-gateway | jq -r '.InternetGateway.InternetGatewayId')
@@ -51,9 +52,9 @@ aws ec2 modify-subnet-attribute --subnet-id $SN1_ID --map-public-ip-on-launch
 aws rds create-db-subnet-group --db-subnet-group-name crud-data-aws-db-create-micro-person-sng --db-subnet-group-description "DB subnet group for the Micronaut MySQL guide" --subnet-ids "$SN0_ID" "$SN1_ID"
 ```
 
-#### create mysql db instance
+# create mysql db instance
 
-```bash
+```shell
 aws rds create-db-instance \
     --db-instance-identifier crud-data-aws-db-create-micro-person \
     --db-instance-class db.t2.micro \
@@ -66,22 +67,22 @@ aws rds create-db-instance \
 #    --vpc-security-group-ids $SG_ID \
 ```
 
-#### wait for instance
+## wait for instance
 
-```bash
+```shell
 aws rds wait db-instance-available --db-instance-identifier crud-data-aws-db-create-micro-person
 ```
 
-#### stop aws instance
+## stop aws instance
 
-```bash
+```shell
 aws rds delete-db-instance --db-instance-identifier crud-data-aws-db-create-micro-person --skip-final-snapshot
 aws rds wait db-instance-deleted --db-instance-identifier crud-data-aws-db-create-micro-person
 ```
 
-###### remove security ec2 instances
+# remove security ec2 instances
 
-```bash
+```shell
 aws ec2 delete-subnet --subnet-id $SN0_ID
 aws ec2 delete-subnet --subnet-id $SN1_ID
 aws rds delete-db-subnet-group --db-subnet-group-name crud-data-aws-db-create-micro-person-sng

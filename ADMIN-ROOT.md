@@ -1,15 +1,38 @@
-## Reset admin password
-    $ sudo passwd root
+# Reset admin password
 
-## Ways to purge apps
-    * sudo dpkg --configure -a
-    * sudo apt-get install -f
-    * sudo apt-get remove --purge package_name
-    * sudo apt autoremove
-    * sudo ls -l /var/lib/dpkg/info | grep -i package_name *then* sudo mv /var/lib/dpkg/info/package_name.* /tmp *then* sudo apt-get update
-    * sudo dpkg -i --force-overwrite /var/cache/apt/archives/full_name_of_package
+```shell
+ sudo passwd root
+```
 
-## Udate chmod
+# Ways to purge apps
+
+```shell
+sudo dpkg --configure -a
+```
+
+```shell
+sudo apt-get install -f
+```
+
+```shell
+sudo apt-get remove --purge package_name
+```
+
+```shell
+sudo apt autoremove
+```
+
+```shell
+sudo ls -l /var/lib/dpkg/info | grep -i package_name *then* sudo mv /var/lib/dpkg/info/package_name.* /tmp *then* sudo apt-get update
+```
+
+```shell
+sudo dpkg -i --force-overwrite /var/cache/apt/archives/full_name_of_package
+```
+
+# Udate chmod
+
+```shell
     cd $HOME
     { sudo chflags -R nouchg,nouappnd ~ $TMPDIR.. ; \
       sudo chown -R $UID:staff ~ $_ ; \
@@ -19,9 +42,16 @@
       sudo chmod 777 Public ; \
       sudo chmod 733 Public/Drop\ Box ; \
       } 2> /dev/null
+```
 
-## Find App By Name
+# Find App By Name
+
+```shell
     mdfind -name [application name]
+```
 
-## reset user permissions
+# reset user permissions
+
+```shell
     diskutil                       resetUserPermissions        /               `id        -u`
+```

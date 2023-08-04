@@ -1,33 +1,38 @@
-- https://sdkman.io/usage 
+- https://sdkman.io/usage
 
-# Install sdkman 
+# Install sdkman
+
 ```bash
 curl -s https://get.sdkman.io | bash 
 source "$HOME/.sdkman/bin/sdkman-init.sh" 
 ```
 
-# list candidates 
+# list candidates
+
 ```shell
 sdk list 
 ```
 
-# list versions 
+# list versions
 
 ```shell
 sdk list [program] 
 ```
 
-# will use for cmd shell only 
+# will use for cmd shell only
+
 ```shell
 sdk use [program] [version number] 
 ```
 
-# will switch default 
+# will switch default
+
 ```shell
 sdk default [program][version number] 
 ```
 
 # list all candidates
+
 ```bash
 ls -l ~/.sdkman/candidates/java
 ```

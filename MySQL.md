@@ -1,5 +1,5 @@
-
 # Loose Notes
+
 MYSQL mysql -u USERNAME -p
 
 show databases;
@@ -15,6 +15,7 @@ o [mysqld]
                              **other variables**
 
              default_time_zone='+00:00'
+
 -GET PATHS
 
 MySQL import
@@ -30,22 +31,23 @@ LINES TERMINATED BY '\r\n'
 IGNORE 1 LINES
 
 ## trouble installing
-   sudo apt-get remove --purge mysql-\*
-   sudo apt-get autoremove
-   sudo apt-get autoclean
-   sudo apt-get dist-upgrade
-      
-  sudo apt-get install mysql-server mysql-client (or maria if still having trouble). sudo apt-get install mariadb-server
-   
-   - If you have issues uninstalling/installing because MySQL process is live, you can try this first, then above:
-                 sudo kill $(pgrep mysql)
 
-   
-   - other trouble shooting
-   -      A very simple solution which I (the linux noob) had to dig up... is to create the file.
+sudo apt-get remove --purge mysql-\*
+sudo apt-get autoremove
+sudo apt-get autoclean
+sudo apt-get dist-upgrade
 
-       nano /etc/mysql/my.cnf.fallback
-        and fill it with the default content from the mysql-common 5.7.11-0ubuntu6 package.
+sudo apt-get install mysql-server mysql-client (or maria if still having trouble). sudo apt-get install mariadb-server
+
+- If you have issues uninstalling/installing because MySQL process is live, you can try this first, then above:
+  sudo kill $(pgrep mysql)
+
+
+- other trouble shooting
+-      A very simple solution which I (the linux noob) had to dig up... is to create the file.
+
+  nano /etc/mysql/my.cnf.fallback
+  and fill it with the default content from the mysql-common 5.7.11-0ubuntu6 package.
 
     #
     # The MySQL database server configuration file.
