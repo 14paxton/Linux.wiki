@@ -1,3 +1,34 @@
+---
+title: VIM_QuickTips
+permalink: Linux/VIM_QuickTips
+category:  Linux
+parent:   Linux
+layout: default
+has_children: false
+share: true
+shortRepo:
+  - linux
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 Vim has two modes.
 
 1. Insert mode (Where you can just type like normal text editor. Press i for insert mode)

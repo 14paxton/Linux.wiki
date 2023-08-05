@@ -1,3 +1,34 @@
+---
+title: File-Commands
+permalink: Linux/File-Commands
+category:  Linux
+parent:   Linux
+layout: default
+has_children: false
+share: true
+shortRepo:
+  - linux
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 # [How to create tar a file in Linux](https://www.cyberciti.biz/faq/how-to-tar-a-file-in-linux-using-command-line/)
 
 - Say you want to compress an entire directory named

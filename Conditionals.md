@@ -1,3 +1,34 @@
+---
+title: Conditionals
+permalink: Linux/Conditionals
+category:  Linux
+parent:   Linux
+layout: default
+has_children: false
+share: true
+shortRepo:
+  - linux
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 # use a variable set by a script
 
 ```bash
@@ -45,6 +76,7 @@ fi
 ```
 
 ## File test operators
+
 The test command includes the following FILE operators that allow you to test for particular types of files:
 
 ### True if the FILE exists and is a special block file.

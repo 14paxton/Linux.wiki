@@ -1,3 +1,34 @@
+---
+title:        GIT
+permalink:    Linux/GIT
+category:     Linux
+parent:       Linux
+layout:       default
+has_children: false
+share:        true
+shortRepo:
+  - linux
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 # GITHub
 
 ## main to master
